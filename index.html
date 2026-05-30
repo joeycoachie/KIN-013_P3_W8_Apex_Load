@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movement OS | KIN-013 Phase 2 (Week 8)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #ffffff; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .phase-content { display: none; }
+        .phase-content.active { display: block; }
+        .ra-module { display: none; }
+        body.ra-active .ra-module { display: block; }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden">
+    <!-- Sidebar / Clock / Nav omitted for brevity, identical to W7 structure -->
+    <main class="flex-1 bg-[#050505] p-16 overflow-y-auto">
+        <!-- PHASE 3: CRUCIBLE (Example of the 4-Point UI) -->
+        <div id="crucible" class="phase-content active">
+            <h2 class="text-4xl mb-8">Crucible: Chair Side Press</h2>
+            <div class="bg-[#111111] border border-[#333333] p-8 mb-8">
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">The Setup</p>
+                <p class="text-white mb-6">Standing beside Stability Chair, one hand on pedal, lateral lunge setup.</p>
+                
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">The Execution</p>
+                <p class="text-white mb-6">Press pedal down while sinking into lateral lunge. Keep torso perpendicular to floor.</p>
+                
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">The Shepherd Cue</p>
+                <p class="text-white mb-6 italic">"Keep your torso like a plumb line—don't let gravity tilt your spine."</p>
+                
+                <p class="text-xs text-red-500 uppercase tracking-widest mb-2">The Safety Gate</p>
+                <p class="text-red-200">Collapsing into lateral arch (side-bending) to achieve depth.</p>
+            </div>
+            <!-- RA Override module injected here -->
+        </div>
+    </main>
+</body>
+</html>
