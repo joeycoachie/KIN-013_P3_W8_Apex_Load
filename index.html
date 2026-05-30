@@ -7,35 +7,127 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #ffffff; }
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #ffffff; -webkit-font-smoothing: antialiased; }
         h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 0; }
         .phase-content { display: none; }
-        .phase-content.active { display: block; }
+        .phase-content.active { display: block; animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .clock-display { font-family: 'Courier New', Courier, monospace; letter-spacing: 0.1em; }
         .ra-module { display: none; }
         body.ra-active .ra-module { display: block; }
+        .ra-toggle-btn.active { background-color: #1e3a8a; border-color: #3b82f6; color: #ffffff; }
     </style>
 </head>
 <body class="h-screen flex flex-col md:flex-row overflow-hidden">
-    <!-- Sidebar / Clock / Nav omitted for brevity, identical to W7 structure -->
-    <main class="flex-1 bg-[#050505] p-16 overflow-y-auto">
-        <!-- PHASE 3: CRUCIBLE (Example of the 4-Point UI) -->
-        <div id="crucible" class="phase-content active">
-            <h2 class="text-4xl mb-8">Crucible: Chair Side Press</h2>
-            <div class="bg-[#111111] border border-[#333333] p-8 mb-8">
-                <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">The Setup</p>
-                <p class="text-white mb-6">Standing beside Stability Chair, one hand on pedal, lateral lunge setup.</p>
-                
-                <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">The Execution</p>
-                <p class="text-white mb-6">Press pedal down while sinking into lateral lunge. Keep torso perpendicular to floor.</p>
-                
-                <p class="text-xs text-gray-500 uppercase tracking-widest mb-2">The Shepherd Cue</p>
-                <p class="text-white mb-6 italic">"Keep your torso like a plumb line—don't let gravity tilt your spine."</p>
-                
-                <p class="text-xs text-red-500 uppercase tracking-widest mb-2">The Safety Gate</p>
-                <p class="text-red-200">Collapsing into lateral arch (side-bending) to achieve depth.</p>
+
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#333333] bg-[#050505] p-8 flex flex-col overflow-y-auto">
+        <div class="mb-8">
+            <p class="text-xs tracking-widest text-gray-500 font-bold uppercase mb-2">Protocol</p>
+            <h1 class="text-2xl text-white">KIN-013_P3_W8</h1>
+            <p class="text-sm text-gray-400 mt-2">Peak Load (Cadillac / Reformer)</p>
+        </div>
+
+        <div class="mb-8 border border-[#333333] bg-[#111111] p-6">
+            <div class="text-center mb-4">
+                <div id="timerDisplay" class="clock-display text-5xl font-bold text-white">00:45</div>
             </div>
-            <!-- RA Override module injected here -->
+            <button id="startBtn" onclick="toggleTimer()" class="w-full border border-[#333333] bg-[#050505] py-2 text-sm font-semibold tracking-wide hover:bg-[#222222]">START</button>
+        </div>
+
+        <button id="raToggleBtn" onclick="toggleRA()" class="w-full border border-[#333333] bg-[#111111] p-4 text-sm font-semibold tracking-wide text-gray-400 mb-8 ra-toggle-btn">
+            [ ] RA OVERRIDE
+        </button>
+
+        <nav class="space-y-2">
+            <button onclick="switchPhase('primer')" class="nav-btn w-full text-left p-4 border border-[#333333] bg-[#111111]">1. Primer (Reformer)</button>
+            <button onclick="switchPhase('anchor')" class="nav-btn w-full text-left p-4 border border-[#333333]">2. Anchor (Cadillac)</button>
+            <button onclick="switchPhase('crucible')" class="nav-btn w-full text-left p-4 border border-[#333333]">3. Crucible (Cadillac)</button>
+            <button onclick="switchPhase('unwind')" class="nav-btn w-full text-left p-4 border border-[#333333]">4. Integration (Reformer)</button>
+        </nav>
+    </aside>
+
+    <main class="flex-1 bg-[#050505] p-16 overflow-y-auto" id="content-area">
+        <!-- 1. Primer -->
+        <div id="primer" class="phase-content active">
+            <h2 class="text-4xl mb-8">1. Primer (Reformer)</h2>
+            <div class="bg-[#111111] border border-[#333333] p-8">
+                <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-4">Execution (Series of 5)</h3>
+                <ul class="space-y-2 text-gray-300"><li>• Single Leg Stretch / Double Leg Stretch</li><li>• Scissors / Double Leg Lower Lift</li><li>• Criss-Cross</li></ul>
+            </div>
+            <div class="border border-red-900/50 bg-[#110505] p-6 mt-8">
+                <p class="text-red-200 text-sm italic">Safety Gate: Lumbar spine popping off the mat.</p>
+            </div>
+            <div class="ra-module border border-[#3b82f6] bg-[#0a0f1c] p-6 mt-8 border-l-4 border-l-[#3b82f6]">
+                <p class="text-blue-300 text-sm">RA Override: Head stays on mat; eliminate rotation if neck is flared.</p>
+            </div>
+        </div>
+
+        <!-- 2. Anchor -->
+        <div id="anchor" class="phase-content">
+            <h2 class="text-4xl mb-8">2. Anchor (Cadillac)</h2>
+            <div class="bg-[#111111] border border-[#333333] p-8">
+                <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-4">Execution (Sidelying Leg Springs)</h3>
+                <p class="text-gray-300 leading-relaxed">Press top leg straight down to mat using heavy spring. Control slow return.</p>
+            </div>
+            <div class="ra-module border border-[#3b82f6] bg-[#0a0f1c] p-6 mt-8 border-l-4 border-l-[#3b82f6]">
+                <p class="text-blue-300 text-sm">RA Override: Bend knee to shorten lever length and decrease shear.</p>
+            </div>
+        </div>
+
+        <!-- 3. Crucible -->
+        <div id="crucible" class="phase-content">
+            <h2 class="text-4xl mb-8">3. Crucible (Cadillac)</h2>
+            <div class="bg-[#111111] border border-[#333333] p-8">
+                <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-4">Execution (Push-Through Twist)</h3>
+                <p class="text-gray-300 leading-relaxed">Push PT bar down/through with right hand. Sweep left arm back. Rotate thoracic spine.</p>
+            </div>
+            <div class="ra-module border border-[#3b82f6] bg-[#0a0f1c] p-6 mt-8 border-l-4 border-l-[#3b82f6]">
+                <p class="text-blue-300 text-sm">RA Override: Regress to seated base to remove balance demand.</p>
+            </div>
+        </div>
+
+        <!-- 4. Integration -->
+        <div id="unwind" class="phase-content">
+            <h2 class="text-4xl mb-8">4. Integration (Reformer)</h2>
+            <div class="bg-[#111111] border border-[#333333] p-8">
+                <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-4">Execution (Front Splits)</h3>
+                <p class="text-gray-300 leading-relaxed">Heavy spring support. Deep lunge. Eccentric hamstring release.</p>
+            </div>
+            <div class="ra-module border border-[#3b82f6] bg-[#0a0f1c] p-6 mt-8 border-l-4 border-l-[#3b82f6]">
+                <p class="text-blue-300 text-sm">RA Override: Decrease range of motion. Do not allow knee to track past toes.</p>
+            </div>
         </div>
     </main>
+
+    <script>
+        // Phase Switching
+        function switchPhase(id) {
+            document.querySelectorAll('.phase-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-[#111111]'));
+            event.currentTarget.classList.add('bg-[#111111]');
+        }
+        // RA Override
+        function toggleRA() {
+            document.body.classList.toggle('ra-active');
+            const btn = document.getElementById('raToggleBtn');
+            btn.classList.toggle('active');
+            btn.innerText = document.body.classList.contains('ra-active') ? '[X] RA OVERRIDE ACTIVE' : '[ ] RA OVERRIDE';
+        }
+        // HIIT Timer
+        let seconds = 45;
+        let timerInterval;
+        function toggleTimer() {
+            if(timerInterval) { clearInterval(timerInterval); timerInterval = null; return; }
+            timerInterval = setInterval(() => {
+                seconds--;
+                document.getElementById('timerDisplay').innerText = `00:${seconds.toString().padStart(2, '0')}`;
+                if(seconds <= 0) seconds = 45;
+            }, 1000);
+        }
+    </script>
 </body>
 </html>
